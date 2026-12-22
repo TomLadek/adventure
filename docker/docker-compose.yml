@@ -1,6 +1,10 @@
 services:
   adventure-cms:
     image: adventure-cms:latest
+    # Run 'up' with '--build' to rebuild the image from ./Dockerfile. Unchanged layers come from the
+    # build cache, so the image and container are only replaced when the Dockerfile or entrypoint changed.
+    build:
+      context: .
     container_name: adventure-cms
     restart: unless-stopped
     volumes:
