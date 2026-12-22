@@ -507,7 +507,7 @@ async function startServer() {
   app.get(`${resourcePath}/img/:adventureId/:filename`, async (req, res) => {
     try {
       const adventureId = req.params.adventureId,
-            match = req.params.filename.match(/(?<name>.*?)_(?<sizeStr>[\dx]+)\.(?<ext>webp|jpe?g|png|gif)/i)
+            match = req.params.filename.match(/(?<name>.*?)_(?<sizeStr>[\dx]+)\.(?<ext>avif|webp|jpe?g|png|gif)/i)
       
       if (match) {
         if (await findImgReference(adventureId, match.groups.name)) {
@@ -515,6 +515,11 @@ async function startServer() {
           
           const scaledImagePath = await generateScaledImage(imgPath, adventureId, match.groups.name, match.groups.sizeStr)
           console.log(`generated image: ${scaledImagePath}`)
+
+          // Express' bundled MIME database (mime@1) doesn't know AVIF and would send application/octet-stream
+          if (scaledImagePath.endsWith('.avif'))
+            res.type('image/avif')
+
           res.status(200).sendFile(scaledImagePath)
           return
         } else {

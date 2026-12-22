@@ -68,10 +68,11 @@ export function getImageUrl(adventureId, imageFileName, width = 0, height = 0) {
   let fileExtension;
 
   if (isResized) {
-    if (imgExtension === "png")
-      fileExtension = "png";
+    // Must match the output format chosen by generateScaledImage() in utils-node/utils.js
+    if (/^(png|gif)$/i.test(imgExtension))
+      fileExtension = imgExtension.toLowerCase();
     else
-      fileExtension = "webp";
+      fileExtension = "avif";
   } else {
     fileExtension = imgExtension;
   }
